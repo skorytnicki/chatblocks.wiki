@@ -1,8 +1,8 @@
-Key to understand all props and design: [Send API reference](https://developers.facebook.com/docs/messenger-platform/reference/send-api). Please use it as a kind of cascade. If something is not described here, refer to the Send API reference. If something fails, it's likely that you could violate Send API requirements.
+Key to understand all props and design: [Send API reference](https://developers.facebook.com/docs/messenger-platform/reference/send-api). Please use it as a kind of cascade - if something is not described here, refer to the Send API docs. If something fails, it's likely that you could violate Send API requirements.
 
 ## Block
 
-Block is used to group elements. Blocks can be nested. Components in Block will be rendered in the order they are declared.
+`Block` is used to group elements. Blocks can be nested. Components in `Block` will be rendered in the order they are declared.
 
     <Block>
         <Text>Hello</Text>
@@ -11,11 +11,11 @@ Block is used to group elements. Blocks can be nested. Components in Block will 
 
 ## Text
 
-Simple text message. It's children is a message to be send. You can insert a variable just like in React (in curly braces. Accepts QuickReplies (with QuickReply as children)
+Simple text message. It's children is a message to be send. You can insert a variable just like in React (in curly braces. Accepts `QuickReplies` (with `QuickReply` as children)
 
 ## GenericTemplate
 
-Accepts `imageAspectRatio` and `sharable` props. Accepts GenericTemplate.Element and QuickReplies children. Each element accepts `defaultAction` prop and Title, Subtitle and Image children. Image accepts `url` prop.
+Accepts `imageAspectRatio` and `sharable` props. Accepts `GenericTemplate.Element` and `QuickReplies` children. Each element accepts `defaultAction` prop and `Title` (`GenericImage.Title` and so on), `Subtitle` and `Image` children. `Image` accepts `url` prop.
 
 ## ButtonTemplate
 
@@ -23,11 +23,11 @@ Accepts `text` prop and `Button`s as children (up to three).
 
 ## QuickReplies, QuickReply
 
-QuickReply button has to be wrapped in QuickReplies array that accepts no props. QuickReply in chatblocks 1.0.5 accepts only payload prop. Take a look at Projects / Backlog, because it will be fixed.
+`QuickReply` button has to be wrapped in `QuickReplies` that accepts no props. `QuickReply` in chatblocks 1.0.5 accepts only payload prop. Take a look at Projects / Backlog, because it will be fixed.
 
 ## Button
 
-Can be a child of different templates (Media, List, Button, Generic template). Accepts props: type (optional for URL and Postback buttons), url, payload, shareContents, paymentSummary, priceList, gameMetadata, messengerExtensions, webviewHeightRatio, fallbackURL.
+Can be a child of different templates (Media, List, Button, Generic template). Accepts props: `type` (optional for URL and Postback buttons), `url`, `payload`, `shareContents`, `paymentSummary`, `priceList`, `gameMetadata`, `messengerExtensions`, `webviewHeightRatio`, `fallbackURL`.
 
 `<Button url='http://chatblocks.net'>Title</Button>`
 
@@ -39,7 +39,7 @@ Accepts `url` or `attachmentId` prop. Can have `QuickReplies` and `Button` child
 
 Accepts `topElementStyle` and `sharable` props. 
 
-It has to have Element children. `Button` and `QuickReplies` is optional. Element can consist of Image, Title, Subtitle and Buttons. It also accepts defaultAction prop. Image accepts `url` prop.
+It has to have `Element` children. `Button` and `QuickReplies` is optional. `Element` can consist of `Image`, `Title`, `Subtitle` and `Buttons`. It also accepts `defaultAction` prop. Image accepts `url` prop.
 
     <ListTemplate.ListTemplate>
         <ListTemplate.Element>
