@@ -20,5 +20,5 @@ class CountdownNumbers extends Component {
 }
 ```
 
-**Important**: that every array has to wrapped in a separate component
+**Important** every array has to wrapped in a separate component. Use `map`.
 
