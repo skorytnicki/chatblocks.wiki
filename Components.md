@@ -15,7 +15,9 @@ Simple text message. It's children is a message to be send. You can insert a var
 
 ## GenericTemplate
 
-Accepts `imageAspectRatio` and `sharable` props. Accepts `GenericTemplate.Element` and `QuickReplies` children. Each element accepts `defaultAction` prop and `Title` (`GenericImage.Title` and so on), `Subtitle` and `Image` children. `Image` accepts `url` prop.
+Accepts `imageAspectRatio` and `sharable` props. Accepts `GenericTemplate.Element` and `QuickReplies` children. Each element accepts `defaultAction` prop and `Title` (`GenericTemplate.Title` and so on), `Subtitle` and `Image` children. `Image` accepts `url` prop.
+
+Take a look at List template below. Markup is very similar.
 
 ## ButtonTemplate
 
