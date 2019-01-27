@@ -11,11 +11,11 @@ Key to understand all props and design: [Send API reference](https://developers.
 
 ## Text
 
-Simple text message. It's children is a message to be send. You can insert a variable just like in React (in curly braces. Accepts `QuickReplies` (with `QuickReply` as children)
+Simple text message. It's children is a message to be send. You can insert a variable just like in React (in curly braces. Accepts `quickReplies` prop (with `QuickReply` as array items)
 
 ## GenericTemplate
 
-Accepts `imageAspectRatio` and `sharable` props. Accepts `GenericTemplate.Element` and `QuickReplies` children. Each element accepts `defaultAction` prop and `Title` (`GenericTemplate.Title` and so on), `Subtitle` and `Image` children. `Image` accepts `url` prop.
+Accepts `imageAspectRatio` and `sharable` props. Accepts `GenericTemplate.Element` children. Each element accepts `defaultAction` prop and `Title` (`GenericTemplate.Title` and so on), `Subtitle` and `Image` children. `Image` accepts `url` prop.
 
 Take a look at List template below. Markup is very similar.
 
@@ -25,7 +25,7 @@ Accepts `text` prop and `Button`s as children (up to three).
 
 ## QuickReplies, QuickReply
 
-`QuickReply` button has to be wrapped in `QuickReplies` that accepts no props. `QuickReply` in chatblocks 1.0.5 accepts only payload prop. Take a look at Projects / Backlog, because it will be fixed.
+`quickReplies` is a prop accepted by blocks that can have quick replies (e.g. ButtonTemplate, GenericTemplate or Text). quickReplies should be an array of `<QuickReply/>` buttons.
 
 ## Button
 
@@ -35,15 +35,17 @@ Can be a child of different templates (Media, List, Button, Generic template). A
 
 ## MediaTemplate
 
-Accepts `url` or `attachmentId` prop. Can have `QuickReplies` and `Button` children.
+Accepts `url` or `attachmentId` prop. Can have `Button` children.
 
 ## ListTemplate
 
 Accepts `topElementStyle` and `sharable` props. 
 
-It has to have `Element` children. `Button` and `QuickReplies` is optional. `Element` can consist of `Image`, `Title`, `Subtitle` and `Buttons`. It also accepts `defaultAction` prop. Image accepts `url` prop.
+It has to have `Element` children. `Button` is optional. `Element` can consist of `Image`, `Title`, `Subtitle` and `Buttons`. It also accepts `defaultAction` prop. Image accepts `url` prop.
 
-    <ListTemplate.ListTemplate>
+    <ListTemplate.ListTemplate quickReplies={[
+        <QuickReply payload="MENU">Reservation</QuickReply>
+    ]}>
         <ListTemplate.Element>
             <ListTemplate.Image url="http://image.com/image.jpg"/>
             <ListTemplate.Title>Prestigious pizza</ListTemplate.Title>
@@ -69,9 +71,6 @@ It has to have `Element` children. `Button` and `QuickReplies` is optional. `Ele
             <ListTemplate.Subtitle>$99.99</ListTemplate.Subtitle>
             <Button url="http://chatblocks.net">Order</Button>
         </ListTemplate.Element>
-        <QuickReplies>
-            <QuickReply payload="MENU">Reservation</QuickReply>
-        </QuickReplies>
         <Button url="http://menu.com">See our menu</Button>
     </ListTemplate.ListTemplate>
 
